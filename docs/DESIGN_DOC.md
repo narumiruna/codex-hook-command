@@ -87,10 +87,11 @@ If the external command exits with `0`, emit:
 
 ```json
 {
-  "continue": false,
-  "systemMessage": "`<command>` passed."
+  "continue": false
 }
 ```
+
+Successful `Stop` hooks stay explicit but silent. This avoids using `systemMessage` for normal success, since Codex surfaces that field as a warning.
 
 ### First failure
 
@@ -162,7 +163,7 @@ This split keeps the core logic easy to test without requiring end-to-end CLI ex
 
 The test suite should cover the following behaviors:
 
-- successful command execution returns `continue: false` with a pass message
+- successful command execution returns `continue: false` without `systemMessage`
 - a failing command before continuation returns `decision: "block"`
 - a failing command during continuation returns `continue: false` with the final failure message
 - empty `stdin` behaves like missing metadata

@@ -1,5 +1,4 @@
 import json
-import shlex
 import sys
 from io import StringIO
 
@@ -7,7 +6,7 @@ from codhc.cli import read_stdin_text
 from codhc.cli import run_cli
 
 
-def test_success_returns_continue_false_with_system_message() -> None:
+def test_success_returns_continue_false_without_system_message() -> None:
     command = [sys.executable, "-c", "print('ok')"]
     exit_code, stdout_text, stderr_text = run_cli(
         argv=command,
@@ -16,13 +15,12 @@ def test_success_returns_continue_false_with_system_message() -> None:
 
     assert exit_code == 0
     assert stderr_text == ""
-    assert json.loads(stdout_text) == {
-        "continue": False,
-        "systemMessage": f"`{shlex.join(command)}` passed.",
-    }
+    assert json.loads(stdout_text) == {"continue": False}
 
 
 def test_failure_returns_block_decision_before_stop_continuation() -> None:
+    import shlex
+
     command = [sys.executable, "-c", "import sys; print('bad'); sys.exit(3)"]
     exit_code, stdout_text, stderr_text = run_cli(
         argv=command,
@@ -38,6 +36,8 @@ def test_failure_returns_block_decision_before_stop_continuation() -> None:
 
 
 def test_failure_after_stop_continuation_returns_continue_false() -> None:
+    import shlex
+
     command = [sys.executable, "-c", "import sys; print('retry bad'); sys.exit(7)"]
     exit_code, stdout_text, stderr_text = run_cli(
         argv=command,
