@@ -22,7 +22,6 @@ def run_hook_command(*, command: list[str], stdin_text: str) -> HookResult:
         return HookResult(
             payload={
                 "continue": False,
-                "systemMessage": f"{command_display} passed.",
             },
             stderr="",
         )

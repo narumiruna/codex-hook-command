@@ -51,7 +51,7 @@ The runtime model is simple:
 4. `codhc` writes a single JSON response to `stdout`.
 5. If the command fails, `codhc` forwards the captured command output to `stderr`.
 
-This separation keeps `stdout` clean for hook JSON while preserving useful failure output.
+This separation keeps `stdout` clean for hook JSON while preserving useful failure output. Successful runs stay quiet apart from the minimal hook result.
 
 ## Installation
 
@@ -122,10 +122,11 @@ If the command exits with `0`, `codhc` emits:
 
 ```json
 {
-  "continue": false,
-  "systemMessage": "`uv run ruff check --fix` passed."
+  "continue": false
 }
 ```
+
+This keeps successful `Stop` hooks explicit without producing a `systemMessage`, which Codex surfaces as a warning.
 
 ### First failure
 
