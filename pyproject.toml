@@ -1,5 +1,5 @@
 [project]
-name            = "pythontemplate"
+name            = "codhc"
 version         = "0.0.0"
 description     = ""
 readme          = "README.md"
@@ -10,13 +10,13 @@ dependencies    = [
 ]
 
 [project.scripts]
-pythontemplate = "pythontemplate.cli:app"
+codhc = "codhc.cli:main"
 
 [dependency-groups]
 dev = [
   "pytest>=9.0.3",
   "pytest-cov>=7.1.0",
-  "ruff>=0.15.9",
+  "ruff>=0.15.10",
   "ty>=0.0.29",
 ]
 
