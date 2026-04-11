@@ -7,7 +7,13 @@ can consume.
 ## Usage
 
 ```bash
-codhc uv run ruff check --fix
+# uv tool:
+uv tool install codhc
+
+codhc ruff check --fix
+
+# uvx:
+uvx codhc ruff check --fix
 ```
 
 For `Stop` hooks, the first failure returns a continuation payload using the
