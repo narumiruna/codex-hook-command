@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx codhc prek run -a",
+            "command": "uv run codhc prek run -a",
             "statusMessage": "Running prek run -a",
             "timeout": 30
           }
