@@ -72,10 +72,16 @@ def _run_subprocess(command: list[str]) -> CommandResult:
             check=False,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
+            encoding="utf-8",
+            errors="replace",
             text=True,
         )
     except FileNotFoundError as exc:
         missing = exc.filename or command[0]
         return CommandResult(returncode=127, output=f"{missing}: command not found\n")
+    except OSError as exc:
+        failed_command = exc.filename or command[0]
+        error_message = exc.strerror or str(exc)
+        return CommandResult(returncode=126, output=f"{failed_command}: {error_message}\n")
 
     return CommandResult(returncode=completed.returncode, output=completed.stdout)

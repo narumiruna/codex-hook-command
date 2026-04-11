@@ -2,6 +2,7 @@ import json
 import sys
 from io import StringIO
 
+from codhc import hook_runner
 from codhc.cli import read_stdin_text
 from codhc.cli import run_cli
 
@@ -69,6 +70,34 @@ def test_invalid_json_stdin_behaves_like_first_stop_attempt() -> None:
     )
 
     assert exit_code == 0
+    assert json.loads(stdout_text)["decision"] == "block"
+
+
+def test_permission_error_returns_block_decision(monkeypatch) -> None:
+    def fake_run(*args: object, **kwargs: object) -> None:
+        raise PermissionError(13, "Permission denied", "/tmp")
+
+    monkeypatch.setattr(hook_runner.subprocess, "run", fake_run)
+
+    exit_code, stdout_text, stderr_text = run_cli(
+        argv=["/tmp"],
+        stdin_text='{"stop_hook_active": false}',
+    )
+
+    assert exit_code == 0
+    assert stderr_text == "/tmp: Permission denied\n"
+    assert json.loads(stdout_text)["decision"] == "block"
+
+
+def test_invalid_utf8_output_is_replaced_in_stderr() -> None:
+    command = [sys.executable, "-c", "import sys; sys.stdout.buffer.write(bytes([255])); sys.exit(1)"]
+    exit_code, stdout_text, stderr_text = run_cli(
+        argv=command,
+        stdin_text='{"stop_hook_active": false}',
+    )
+
+    assert exit_code == 0
+    assert stderr_text == "\N{REPLACEMENT CHARACTER}"
     assert json.loads(stdout_text)["decision"] == "block"
 
 
