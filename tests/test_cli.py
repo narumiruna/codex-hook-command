@@ -3,8 +3,8 @@ import shlex
 import sys
 from io import StringIO
 
-from chc.cli import read_stdin_text
-from chc.cli import run_cli
+from codhc.cli import read_stdin_text
+from codhc.cli import run_cli
 
 
 def test_success_returns_continue_false_with_system_message() -> None:
@@ -33,10 +33,7 @@ def test_failure_returns_block_decision_before_stop_continuation() -> None:
     assert stderr_text == "bad\n"
     assert json.loads(stdout_text) == {
         "decision": "block",
-        "reason": (
-            f"`{shlex.join(command)}` "
-            "failed. Inspect the command output, fix the issues, then stop again."
-        ),
+        "reason": (f"`{shlex.join(command)}` failed. Inspect the command output, fix the issues, then stop again."),
     }
 
 
@@ -51,10 +48,7 @@ def test_failure_after_stop_continuation_returns_continue_false() -> None:
     assert stderr_text == "retry bad\n"
     assert json.loads(stdout_text) == {
         "continue": False,
-        "systemMessage": (
-            f"`{shlex.join(command)}` "
-            "failed after the Stop continuation pass."
-        ),
+        "systemMessage": (f"`{shlex.join(command)}` failed after the Stop continuation pass."),
     }
 
 
@@ -83,7 +77,7 @@ def test_missing_command_returns_usage_error() -> None:
 
     assert exit_code == 2
     assert stdout_text == ""
-    assert "Usage: chc <command> [args...]" in stderr_text
+    assert "Usage: codhc <command> [args...]" in stderr_text
 
 
 def test_read_stdin_text_skips_blocking_read_for_tty() -> None:

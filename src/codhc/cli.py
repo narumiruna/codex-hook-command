@@ -2,12 +2,12 @@ import json
 import sys
 from typing import TextIO
 
-from chc.hook_runner import run_hook_command
+from codhc.hook_runner import run_hook_command
 
 
 def run_cli(*, argv: list[str], stdin_text: str) -> tuple[int, str, str]:
     if not argv:
-        return (2, "", "Usage: chc <command> [args...]\n")
+        return (2, "", "Usage: codhc <command> [args...]\n")
 
     result = run_hook_command(command=argv, stdin_text=stdin_text)
     return (0, f"{json.dumps(result.payload)}\n", result.stderr)
